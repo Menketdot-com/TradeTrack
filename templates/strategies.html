@@ -1,0 +1,132 @@
+
+{% extends "base.html" %}
+
+{% block title %}Strategies | TradeTrack{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-content">
+    
+    <!-- Strategies header -->
+    <div class="welcome-banner">
+        <div>
+            <p class="welcome-label">YOUR TRADING PLAN</p>
+            <h2>My Strategies ♡</h2>
+            <p>Build your strategy. Stay consistent. Grow with every trade.</p>
+        </div>
+        <div class="banner-decoration">✧</div>
+    </div>
+
+    <!-- Create a new strategy -->
+    <section class="panel">
+        <div class="panel-heading">
+            <h3>✧ Create a New Strategy</h3>
+        </div>
+        
+        <!-- Display validation errors -->
+        {% if error %}
+        <div class="alert alert-danger error-message" role="alert">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" class="strategy-form">
+
+            <label for="name">Strategy Name</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="e.g. Day Trading"
+                maxlength="100"
+                required
+            >
+
+            <label for="description">Description</label>
+            <textarea
+                id="description"
+                name="description"
+                placeholder="Describe your trading strategy..."
+                rows="4"
+            ></textarea>
+
+            <button type="submit" class="submit-button">
+                + Save Strategy
+            </button>
+
+        </form>
+    </section>
+
+    <!-- Saved strategies -->
+    <section class="panel recent-panel">
+
+        <div class="panel-heading">
+            <h3>Your Saved Strategies</h3>
+            <span>{{ strategies|length }} strategies</span>
+        </div>
+
+        {% if strategies %}
+
+        <div class="strategies-grid">
+
+            {% for strategy in strategies %}
+
+            <div class="strategy-card">
+
+                <div class="strategy-icon">✧</div>
+
+                <h3>{{ strategy.name }}</h3>
+
+                <p>
+                    {{ strategy.description or "No description added yet." }}
+                </p>
+
+                
+                <span class="strategy-count">
+                    {{ strategy.trades|length }}
+                    associated {{ 'trade' if strategy.trades|length == 1 else 'trades' }}
+                </span>
+
+
+                <div class="strategy-actions">
+
+                    <a
+                        href="{{ url_for('edit_strategy', strategy_id=strategy.id) }}"
+                        class="edit-button"
+                    >
+                        ✎ Edit Strategy
+                    </a>
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('delete_strategy', strategy_id=strategy.id) }}"
+                        onsubmit="return confirm('Delete this strategy? Your trades will be kept.');"
+                    >
+                        <button type="submit" class="delete-button">
+                            Delete Strategy
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <div class="empty-icon">♡</div>
+            <h4>No strategies yet</h4>
+            <p>Create your first strategy above!</p>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</section>
+
+{% endblock %}

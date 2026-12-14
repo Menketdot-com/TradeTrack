@@ -1,0 +1,1734 @@
+
+/* =========================================
+   1. COLOR PALETTE
+========================================= */
+
+:root {
+    --background: #171b36;
+    --sidebar: #171c38;
+    --card: #222746;
+    --card-hover: #292f52;
+
+    --lavender: #9876db;
+    --purple: #bd8ce9;
+    --pink: #e58ab8;
+    --mint: #55d6b0;
+    --rose: #f078a5;
+
+    --white: #f5f2ff;
+    --muted: #aaa9c5;
+    --border: rgba(205, 190, 255, 0.13);
+}
+
+
+/* =========================================
+   2. GLOBAL AND BASE STYLES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--white);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+
+/* =========================================
+   3. MAIN APPLICATION LAYOUT
+========================================= */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar {
+    width: 252px;
+    min-height: 100vh;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   4. BRAND AND SIDEBAR
+========================================= */
+
+.brand {
+    padding: 32px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand-icon {
+    font-size: 55px;
+    color: var(--purple);
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.brand h1 {
+    font-size: 29px;
+    letter-spacing: -1px;
+}
+
+.brand h1 span {
+    color: var(--purple);
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+    letter-spacing: 1px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.motivation {
+    color: var(--purple);
+    padding: 25px 10px;
+}
+
+.motivation p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 25px;
+    line-height: 1.5;
+    margin: 12px 0;
+}
+
+.motivation span {
+    color: var(--pink);
+}
+
+.sidebar-footer {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   5. NAVIGATION
+========================================= */
+
+.navigation {
+    padding: 24px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-link {
+    padding: 15px 18px;
+    border-radius: 13px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: 0.25s;
+    font-size: 15px;
+}
+
+.nav-link span {
+    font-size: 22px;
+}
+
+.nav-link:hover {
+    background: var(--card-hover);
+    color: var(--white);
+}
+
+.nav-link.active {
+    background: linear-gradient(120deg, #7658bb, #9876db);
+    color: white;
+    box-shadow: 0 5px 18px rgba(152, 118, 219, 0.2);
+}
+
+
+/* =========================================
+   6. TOP BAR
+========================================= */
+
+.topbar {
+    height: 88px;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border-bottom: 1px solid var(--border);
+    background: rgba(23, 28, 56, 0.9);
+    gap: 20px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.notification {
+    font-size: 22px;
+    color: var(--pink);
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--pink), var(--lavender));
+    color: white;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   7. SHARED PANELS AND BUTTONS
+========================================= */
+
+.panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 23px;
+    min-width: 0;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.panel-heading h3 {
+    font-size: 17px;
+}
+
+.panel-heading > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.heading-icon {
+    color: var(--purple);
+    font-size: 23px;
+}
+
+.demo-label {
+    font-size: 10px;
+    color: var(--purple);
+    letter-spacing: 1px;
+    background: rgba(152, 118, 219, 0.15);
+    padding: 7px 10px;
+    border-radius: 20px;
+}
+
+.submit-button {
+    background: linear-gradient(110deg, #8056c5, #a476df);
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(164, 118, 223, 0.3);
+}
+
+.error-message {
+    color: #ff91b8;
+    background: rgba(235, 111, 166, 0.12);
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   8. DASHBOARD
+========================================= */
+
+.dashboard-content {
+    padding: 28px;
+    max-width: 1700px;
+    margin: auto;
+}
+
+
+/* Welcome banner */
+
+.welcome-banner {
+    min-height: 155px;
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+    background:
+        radial-gradient(
+            circle at 85% 30%,
+            rgba(235, 145, 204, 0.55),
+            transparent 35%
+        ),
+        linear-gradient(115deg, #b783d8, #8870d1 55%, #d58bbd);
+    color: #201d43;
+}
+
+.welcome-label {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    opacity: 0.8;
+}
+
+.welcome-banner h2 {
+    font-size: clamp(23px, 3vw, 34px);
+    margin-bottom: 10px;
+}
+
+.welcome-banner p:last-child {
+    font-size: 14px;
+}
+
+.banner-decoration {
+    font-size: 90px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-right: 30px;
+}
+
+
+/* Dashboard statistics */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 23px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    transition: 0.25s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    background: var(--card-hover);
+}
+
+.stat-card > div:last-child {
+    min-width: 0;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.stat-card h3 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.stat-description {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+}
+
+.mint {
+    background: rgba(85, 214, 176, 0.18);
+    color: var(--mint);
+}
+
+.purple {
+    background: rgba(152, 118, 219, 0.2);
+    color: var(--purple);
+}
+
+.pink {
+    background: rgba(229, 138, 184, 0.2);
+    color: var(--pink);
+}
+
+.lavender {
+    background: rgba(189, 140, 233, 0.2);
+    color: var(--purple);
+}
+
+
+/* Dashboard performance and reflections */
+
+.middle-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.chart-placeholder {
+    min-height: 250px;
+    border-radius: 12px;
+    background: linear-gradient(
+        180deg,
+        rgba(152, 118, 219, 0.08),
+        transparent
+    );
+    border: 1px dashed var(--border);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.chart-empty span {
+    font-size: 38px;
+    color: var(--purple);
+}
+
+.chart-empty h4,
+.goal-empty h4 {
+    margin: 12px 0 8px;
+    font-size: 16px;
+}
+
+.chart-empty p,
+.goal-empty p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.goal-empty {
+    text-align: center;
+    padding: 35px 10px;
+}
+
+.goal-icon {
+    font-size: 42px;
+    color: var(--pink);
+}
+
+
+/* Recent trades */
+
+.recent-panel {
+    margin-bottom: 22px;
+}
+
+.view-link {
+    color: var(--purple);
+    font-size: 13px;
+}
+
+.view-link:hover {
+    color: var(--pink);
+}
+
+.empty-state {
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 35px;
+    color: var(--pink);
+}
+
+.empty-state h4 {
+    margin: 8px 0;
+}
+
+.empty-state p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* Dashboard footer */
+
+.dashboard-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 15px 0;
+}
+
+
+/* Performance chart */
+
+.performance-chart-container {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.performance-chart-container canvas {
+    max-width: 100%;
+}
+
+
+/* Performance statistics */
+
+.performance-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.performance-stat {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(183, 139, 232, 0.12);
+    border-radius: 12px;
+    padding: 14px;
+    min-width: 0;
+}
+
+.performance-stat span {
+    display: block;
+    color: #aaa8c9;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.performance-stat h4 {
+    font-size: 19px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.performance-stat small {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+
+/* Recent trade reflections */
+
+.reflections-panel {
+    min-width: 0;
+}
+
+.reflections-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 390px;
+    overflow-y: auto;
+    padding-right: 5px;
+    margin: 16px 0;
+}
+
+.reflection-card {
+    padding: 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(183, 139, 232, 0.13);
+}
+
+.reflection-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.reflection-top h4 {
+    margin: 0 0 5px;
+    color: #eee9ff;
+    font-size: 13px;
+}
+
+.reflection-date {
+    color: #aaa8c9;
+    font-size: 11px;
+}
+
+.reflection-top > span {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.reflection-text {
+    color: #c5c1df;
+    font-size: 12px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0;
+}
+
+.reflection-empty {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.reflection-empty h4 {
+    margin: 12px 0 6px;
+}
+
+.reflection-empty p {
+    color: #aaa8c9;
+    font-size: 12px;
+    line-height: 1.6;
+    max-width: 260px;
+}
+
+
+/* Reflections scrollbar */
+.reflections-list {
+    scrollbar-width: thin;
+    scrollbar-color: #b78be8 #29243f;
+}
+
+.reflections-list::-webkit-scrollbar {
+    width: 7px;
+}
+
+.reflections-list::-webkit-scrollbar-track {
+    background: #29243f;
+    border-radius: 10px;
+}
+
+.reflections-list::-webkit-scrollbar-thumb {
+    background: #b78be8;
+    border-radius: 10px;
+}
+
+.reflections-list::-webkit-scrollbar-thumb:hover {
+    background: #d5a6f5;
+}
+
+/* =========================================
+   9. TRADE JOURNAL
+========================================= */
+
+
+/* Journal summary */
+
+.journal-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+}
+
+.summary-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.summary-card h3 {
+    font-size: 26px;
+}
+
+.profit {
+    color: var(--mint) !important;
+}
+
+.loss {
+    color: var(--rose) !important;
+}
+
+
+/* Trade forms */
+
+.trade-form-panel,
+.journal-history {
+    margin-bottom: 22px;
+}
+
+.form-subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--white);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--background);
+    color: var(--white);
+    outline: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--lavender);
+    box-shadow: 0 0 0 3px rgba(152, 118, 219, 0.12);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--muted);
+}
+
+.form-group select option {
+    background: var(--card);
+    color: var(--white);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.notes-group {
+    margin-top: 20px;
+}
+
+.add-trade-button {
+    margin-top: 22px;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(120deg, #7658bb, #9876db);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.add-trade-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(152, 118, 219, 0.25);
+}
+
+.form-error {
+    background: rgba(240, 120, 165, 0.12);
+    border: 1px solid var(--rose);
+    color: var(--rose);
+    padding: 13px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+
+/* Trade history table */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.trade-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+.trade-table th {
+    color: var(--muted);
+    text-align: left;
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+}
+
+.trade-table td {
+    padding: 17px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.trade-table tbody tr:hover {
+    background: rgba(152, 118, 219, 0.06);
+}
+
+.ticker-cell {
+    font-weight: bold;
+    color: var(--purple);
+}
+
+.position-tag {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.long-tag {
+    background: rgba(85, 214, 176, 0.15);
+    color: var(--mint);
+}
+
+.short-tag {
+    background: rgba(229, 138, 184, 0.15);
+    color: var(--pink);
+}
+
+
+/* Trade action buttons */
+
+.trade-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.trade-actions form {
+    margin: 0;
+}
+
+.edit-button,
+.delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.edit-button {
+    background: rgba(167, 139, 250, 0.15);
+    color: #c4b5fd;
+    border: 1px solid rgba(167, 139, 250, 0.25);
+}
+
+.edit-button:hover {
+    background: #8b5cf6;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.delete-button {
+    background: rgba(236, 72, 153, 0.10);
+    color: #f472b6;
+    border: 1px solid rgba(236, 72, 153, 0.2);
+}
+
+.delete-button:hover {
+    background: #db4b91;
+    color: white;
+    transform: translateY(-2px);
+}
+
+
+.delete-trade-button {
+    padding: 7px 12px;
+    border: 1px solid rgba(229, 139, 199, 0.2);
+    border-radius: 8px;
+    background: rgba(229, 139, 199, 0.1);
+    color: #e58bc7;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.delete-trade-button:hover {
+    background: rgba(229, 139, 199, 0.22);
+}
+
+/* Edit and cancel actions */
+
+.edit-form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+/* Keep Edit Trade action buttons aligned */
+.edit-form-actions .add-trade-button {
+    margin-top: 0;
+}
+
+.cancel-edit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 20px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #c6c1df;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.cancel-edit-button:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+}
+
+
+/* Journal pagination */
+.journal-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.pagination-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    min-height: 42px;
+    border: 1px solid rgba(183, 139, 232, 0.3);
+    border-radius: 10px;
+    background: rgba(183, 139, 232, 0.12);
+    color: #eee9ff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.pagination-button:hover {
+    background: rgba(183, 139, 232, 0.25);
+    border-color: #b78be8;
+    color: #ffffff;
+}
+
+.pagination-button.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.pagination-info {
+    color: #aaa8c9;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* Pagination on small screens */
+@media (max-width: 600px) {
+    .journal-pagination {
+        gap: 10px;
+        justify-content: space-between;
+    }
+
+    .pagination-button {
+        padding: 9px 12px;
+        min-height: 44px;
+        font-size: 12px;
+    }
+
+    .pagination-info {
+        font-size: 11px;
+    }
+}
+
+
+/* =========================================
+   10. STRATEGIES
+========================================= */
+
+
+/* Strategy form */
+
+.strategy-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.strategy-form label {
+    color: #e6def8;
+    font-size: 13px;
+    font-weight: 600;
+    align-self: end;
+}
+
+.strategy-form input,
+.strategy-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    background: #191e3a;
+    border: 1px solid #343858;
+    border-radius: 10px;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.strategy-form input:focus,
+.strategy-form textarea:focus {
+    border-color: #ad7add;
+    box-shadow: 0 0 0 3px rgba(173, 122, 221, 0.15);
+}
+
+.strategy-form textarea {
+    resize: vertical;
+    min-height: 100px;
+    grid-column: 1 / -1;
+}
+
+.strategy-form button {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+
+/* Strategy cards */
+
+.strategies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.strategy-card {
+    background: linear-gradient(145deg, #292e50, #222744);
+    border: 1px solid #383d60;
+    border-radius: 15px;
+    padding: 22px;
+    transition: 0.2s;
+}
+
+.strategy-card:hover {
+    transform: translateY(-3px);
+    border-color: #a476df;
+}
+
+.strategy-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(164, 118, 223, 0.2);
+    color: #d29af2;
+    border-radius: 12px;
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.strategy-card h3 {
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.strategy-card h3,
+.strategy-card p {
+    overflow-wrap: anywhere;
+}
+
+.strategy-card p {
+    color: #a9afd0;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.strategy-count {
+    display: inline-block;
+    margin: 15px 0;
+    padding: 6px 10px;
+    background: rgba(83, 205, 177, 0.12);
+    color: #53cdb1;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+
+/* Strategy actions */
+
+.strategy-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.strategy-actions form {
+    margin: 0;
+}
+
+.strategy-actions .cancel-link {
+    margin: 0;
+    padding: 10px;
+}
+
+.cancel-link {
+    display: inline-block;
+    margin-left: 12px;
+    color: #c4b5fd;
+    text-decoration: none;
+}
+
+.cancel-link:hover {
+    color: #e9a0d5;
+}
+
+
+/* =========================================
+   11. STOCK LOOKUP
+========================================= */
+
+.stock-lookup-page {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.stock-lookup-header {
+    margin-bottom: 25px;
+}
+
+.stock-lookup-header h1 {
+    margin-bottom: 8px;
+}
+
+.stock-lookup-header p {
+    color: #aaa5c5;
+}
+
+.stock-lookup-card {
+    background: #17152b;
+    border: 1px solid #30294d;
+    border-radius: 16px;
+    padding: 28px;
+}
+
+
+/* Company search form */
+
+.stock-lookup-form label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.stock-search-row {
+    display: flex;
+    gap: 12px;
+}
+
+.stock-search-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #494064;
+    border-radius: 9px;
+    background: #100f20;
+    color: white;
+}
+
+.stock-search-row button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 9px;
+    background: #8b5cf6;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.stock-search-row button:hover {
+    background: #a078ff;
+}
+
+
+/* Search results */
+
+.company-search-results {
+    margin-top: 28px;
+}
+
+.company-search-results h2 {
+    color: #f1eaff;
+    margin-bottom: 8px;
+}
+
+.company-search-results > p {
+    color: #aaa1bd;
+    margin-bottom: 16px;
+}
+
+.company-result-form {
+    margin-bottom: 10px;
+}
+
+.company-result-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    background: #211b35;
+    border: 1px solid #40345d;
+    border-radius: 12px;
+    color: #f1eaff;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.company-result-button:hover {
+    background: #302448;
+    border-color: #a78bfa;
+    transform: translateY(-2px);
+}
+
+.company-result-symbol {
+    color: #c4a5ff;
+    font-weight: 700;
+    min-width: 65px;
+}
+
+.company-result-name {
+    flex: 1;
+    color: #f1eaff;
+}
+
+.company-result-type {
+    color: #aaa1bd;
+    font-size: 12px;
+}
+
+
+/* Company profile */
+
+.company-profile {
+    margin-top: 28px;
+    padding: 24px;
+    background: #211b35;
+    border: 1px solid #40345d;
+    border-radius: 16px;
+}
+
+.company-profile h2 {
+    color: #f1eaff;
+    margin: 10px 0 4px;
+}
+
+.company-profile-ticker {
+    color: #b9a4df;
+    margin-bottom: 22px;
+}
+
+.company-website {
+    margin-top: 20px;
+    color: #aaa1bd;
+    overflow-wrap: anywhere;
+}
+
+.company-website a {
+    color: #c4a5ff;
+    text-decoration: none;
+}
+
+.company-website a:hover {
+    text-decoration: underline;
+}
+
+
+/* Stock quote */
+
+.stock-result {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #38304e;
+}
+
+.stock-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.stock-result-label {
+    color: #aaa5c5;
+    font-size: 13px;
+}
+
+.stock-result-header h2 {
+    margin: 6px 0;
+    font-size: 28px;
+}
+
+.stock-price {
+    color: #d5b8ff;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.stock-change {
+    margin-top: 8px;
+    color: #bba2f7;
+}
+
+.positive-change {
+    color: #4ade80;
+}
+
+.negative-change {
+    color: #fb7185;
+}
+
+.neutral-change {
+    color: #aaa5c5;
+}
+
+.stock-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.stock-detail {
+    padding: 17px;
+    background: #211d38;
+    border-radius: 10px;
+}
+
+.stock-detail span {
+    display: block;
+    margin-bottom: 8px;
+    color: #aaa5c5;
+    font-size: 13px;
+}
+
+.stock-detail strong {
+    font-size: 17px;
+}
+
+
+/* Stock lookup messages */
+
+.stock-error {
+    margin-top: 20px;
+    padding: 13px;
+    border-radius: 9px;
+    background: #40202e;
+    color: #ff9eae;
+}
+
+.stock-error strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.stock-error p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.stock-info-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 1px solid #30294d;
+    border-radius: 10px;
+    background: #211d38;
+    color: #aaa5c5;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.stock-info-note span {
+    color: #bba2f7;
+    font-size: 17px;
+}
+
+.stock-info-note p {
+    margin: 0;
+}
+
+
+/* =========================================
+   12. RESPONSIVE DESIGN
+========================================= */
+
+
+/* Tablets and smaller laptops */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+        width: 210px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .middle-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* Smaller screens */
+
+@media (max-width: 900px) {
+
+    .performance-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* Mobile devices */
+
+@media (max-width: 700px) {
+
+    /* Main layout */
+
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+
+    .brand {
+        padding: 15px;
+    }
+
+    .brand-icon {
+        font-size: 35px;
+    }
+
+    .brand h1 {
+        font-size: 23px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .navigation {
+        padding: 10px;
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 7px;
+    }
+
+    .nav-link {
+        padding: 11px 13px;
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    .nav-link span {
+        font-size: 17px;
+    }
+
+
+    /* Top bar */
+
+    .topbar {
+        height: auto;
+        padding: 15px;
+    }
+
+    .profile {
+        font-size: 12px;
+    }
+
+
+    /* Dashboard */
+
+    .dashboard-content {
+        padding: 15px;
+    }
+
+    .welcome-banner {
+        min-height: 145px;
+        padding: 20px;
+    }
+
+    .banner-decoration {
+        display: none;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px 10px;
+        gap: 9px;
+    }
+
+    .stat-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 19px;
+    }
+
+    .stat-card h3 {
+        font-size: 19px;
+    }
+
+    .stat-card p {
+        font-size: 11px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .dashboard-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .performance-chart-container {
+        height: 230px;
+        padding: 5px;
+    }
+
+    .reflections-list {
+        max-height: 320px;
+    }
+
+
+    /* Journal */
+
+    .journal-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .add-trade-button {
+        width: 100%;
+    }
+
+    .trade-form-panel,
+    .journal-history {
+        padding: 17px;
+    }
+
+
+    /* Strategies */
+
+    .strategy-form {
+        grid-template-columns: 1fr;
+    }
+
+    .strategy-form textarea,
+    .strategy-form button {
+        grid-column: 1;
+    }
+
+    .strategies-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .strategy-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .strategy-actions form,
+    .strategy-actions button,
+    .strategy-actions a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+
+    /* Stock Lookup */
+
+    .stock-lookup-card {
+        padding: 18px;
+    }
+
+    .stock-search-row {
+        flex-direction: column;
+    }
+
+    .stock-search-row button {
+        width: 100%;
+    }
+
+    .stock-result-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .stock-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .company-result-button {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 14px;
+    }
+
+    .company-result-name {
+        min-width: 100%;
+        order: 2;
+    }
+
+    .company-profile {
+        padding: 18px;
+    }
+}
+
+
+/* Very small mobile screens */
+
+@media (max-width: 480px) {
+
+    .performance-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 380px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile > span:not(.notification) {
+        display: none;
+    }
+
+    .navigation {
+        gap: 4px;
+    }
+
+    .nav-link {
+        padding: 10px;
+    }
+}
+
+
+/* =========================================
+   13. ACCESSIBILITY
+========================================= */
+
+.nav-link:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 3px;
+}

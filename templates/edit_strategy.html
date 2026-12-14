@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Strategy | TradeTrack{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-content">
+
+    <div class="welcome-banner">
+        <div>
+            <p class="welcome-label">YOUR TRADING PLAN</p>
+            <h2>Edit Strategy ♡</h2>
+            <p>Make adjustments to your trading strategy.</p>
+        </div>
+        <div class="banner-decoration">✧</div>
+    </div>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h3>✧ Update Strategy Details</h3>
+        </div>
+
+        {% if error %}
+            <div class="alert alert-danger error-message" role="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST" class="strategy-form">
+
+            <label for="name">Strategy Name</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                value="{{ strategy.name }}"
+                maxlength="100"
+                required
+            >
+
+            <label for="description">Description</label>
+            <textarea
+                id="description"
+                name="description"
+                rows="4"
+            >{{ strategy.description or '' }}</textarea>
+
+           <div class="strategy-actions">
+                <button type="submit" class="submit-button">
+                    Save Changes
+                </button>
+
+                <a href="{{ url_for('strategies') }}" class="cancel-link">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </section>
+
+</section>
+
+{% endblock %}

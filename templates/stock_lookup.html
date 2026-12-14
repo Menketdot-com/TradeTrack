@@ -1,0 +1,256 @@
+
+{% extends "base.html" %}
+
+{% block title %}Stock Lookup | TradeTrack{% endblock %}
+
+{% block content %}
+
+<div class="stock-lookup-page">
+
+    <div class="stock-lookup-header">
+        <h1>Stock Lookup</h1>
+        <p>Search for companies and explore their stock market information.</p>
+    </div>
+
+    <div class="stock-lookup-card">
+
+        <!-- Company Search -->
+        <form method="POST" class="stock-lookup-form">
+
+            <input type="hidden" name="action" value="search">
+
+            <label for="company">Company Name or Stock Ticker</label>
+
+            <div class="stock-search-row">
+                <input
+                    type="text"
+                    id="company"
+                    name="company"
+                    placeholder="e.g. Apple or AAPL"
+                    value="{{ search_query }}"
+                    maxlength="50"
+                    required
+                >
+
+                <button type="submit">Search</button>
+            </div>
+
+        </form>
+
+        {% if error %}
+            <div class="alert alert-danger stock-error" role="alert">
+                <strong>Stock Lookup Notice</strong>
+                <p>{{ error }}</p>
+            </div>
+        {% endif %}
+
+        <!-- Company Search Results -->
+        {% if search_results %}
+
+            <div class="company-search-results">
+
+                <h2>Search Results</h2>
+                <p>Select a company to view its profile and stock quote.</p>
+
+                {% for result in search_results[:10] %}
+
+                    <form method="POST" class="company-result-form">
+
+                        <input type="hidden" name="action" value="select">
+
+                        <input
+                            type="hidden"
+                            name="ticker"
+                            value="{{ result.symbol }}"
+                        >
+
+                        <button type="submit" class="company-result-button">
+
+                            <span class="company-result-symbol">
+                                {{ result.symbol }}
+                            </span>
+
+                            <span class="company-result-name">
+                                {{ result.description }}
+                            </span>
+
+                            <span class="company-result-type">
+                                {{ result.type or "Stock" }}
+                            </span>
+
+                        </button>
+
+                    </form>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+        <!-- Company Profile -->
+        {% if profile_data %}
+
+            <div class="company-profile">
+
+                <span class="stock-result-label">Company Profile</span>
+
+                <h2>
+                    {{ profile_data.name or ticker }}
+                </h2>
+
+                <p class="company-profile-ticker">
+                    {{ profile_data.ticker or ticker }}
+                    {% if profile_data.exchange %}
+                        · {{ profile_data.exchange }}
+                    {% endif %}
+                </p>
+
+                <div class="stock-details-grid">
+
+                    <div class="stock-detail">
+                        <span>Industry</span>
+                        <strong>{{ profile_data.finnhubIndustry or "Not available" }}</strong>
+                    </div>
+
+                    <div class="stock-detail">
+                        <span>Country</span>
+                        <strong>{{ profile_data.country or "Not available" }}</strong>
+                    </div>
+
+                    <div class="stock-detail">
+                        <span>Currency</span>
+                        <strong>{{ profile_data.currency or "Not available" }}</strong>
+                    </div>
+
+                    <div class="stock-detail">
+                        <span>IPO Date</span>
+                        <strong>{{ profile_data.ipo or "Not available" }}</strong>
+                    </div>
+
+                </div>
+
+                {% if profile_data.weburl %}
+                    <p class="company-website">
+                        Website:
+                        <a href="{{ profile_data.weburl }}" target="_blank" rel="noopener noreferrer">
+                            {{ profile_data.weburl }}
+                        </a>
+                    </p>
+                {% endif %}
+
+            </div>
+
+        {% endif %}
+
+        <!-- Stock Quote -->
+        {% if quote_data %}
+
+
+            <!-- Stock quote header and daily change -->
+            <div class="stock-result">
+
+                <div class="stock-result-header">
+                    <div>
+                        <span class="stock-result-label">Stock Quote</span>
+                        <h2>{{ ticker }}</h2>
+                    </div>
+
+                    <div class="stock-price">
+                        {% if not profile_data or profile_data.currency == "USD" or not profile_data.currency %}
+                            $
+                        {% endif %}
+                        {{ "%.2f"|format(quote_data.current) }}
+                        {% if profile_data and profile_data.currency and profile_data.currency != "USD" %}
+                            {{ profile_data.currency }}
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="stock-change
+                    {% if quote_data.change is not none and quote_data.change > 0 %}positive-change
+                    {% elif quote_data.change is not none and quote_data.change < 0 %}negative-change
+                    {% else %}neutral-change{% endif %}">
+
+                    {% if quote_data.change is not none %}
+                        <span>
+                            {{ "+" if quote_data.change > 0 else "" }}
+                            {{ "%.2f"|format(quote_data.change) }}
+                        </span>
+                    {% endif %}
+
+                    {% if quote_data.percent_change is not none %}
+                        <span>
+                            ({{ "+" if quote_data.percent_change > 0 else "" }}{{ "%.2f"|format(quote_data.percent_change) }}%)
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Daily stock price details -->
+                <div class="stock-details-grid">
+                   
+                    <div class="stock-detail">
+                        <span>Day High</span>
+                        <strong>
+                            {% if quote_data.high is not none %}
+                                ${{ "%.2f"|format(quote_data.high) }}
+                            {% else %}
+                                Not available
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                    <div class="stock-detail">
+                        <span>Day Low</span>
+                        <strong>
+                            {% if quote_data.low is not none %}
+                                ${{ "%.2f"|format(quote_data.low) }}
+                            {% else %}
+                                Not available
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                    <div class="stock-detail">
+                        <span>Opening Price</span>
+                        <strong>
+                            {% if quote_data.open is not none %}
+                                ${{ "%.2f"|format(quote_data.open) }}
+                            {% else %}
+                                Not available
+                            {% endif %}
+                        </strong>
+                    </div>
+
+                    <div class="stock-detail">
+                        <span>Previous Close</span>
+                        <strong>
+                            {% if quote_data.previous_close is not none %}
+                                ${{ "%.2f"|format(quote_data.previous_close) }}
+                            {% else %}
+                                Not available
+                            {% endif %}
+                        </strong>
+
+                    </div>
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <div class="stock-info-note">
+        <span>ⓘ</span>
+        <p>
+            Stock information is provided by Finnhub.
+            Quote availability and timing depend on data coverage and market hours.
+        </p>
+    </div>
+
+</div>
+
+{% endblock %}

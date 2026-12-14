@@ -1,0 +1,316 @@
+
+{% extends "base.html" %}
+
+{% block title %}Trade Journal | TradeTrack{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-content">
+
+    <!-- Journal header -->
+    <div class="welcome-banner">
+        <div>
+            <p class="welcome-label">YOUR TRADING HISTORY</p>
+            <h2>My Trade Journal ♡</h2>
+            <p>Every trade is a lesson. Track yours here.</p>
+        </div>
+        <div class="banner-decoration">✧</div>
+    </div>
+
+
+    <!-- Journal summary -->
+    <section class="journal-summary">
+
+        <div class="panel summary-card">
+            <p>Total Profit / Loss</p>
+            <h3 class="{{ 'profit' if total_profit_loss >= 0 else 'loss' }}">
+                {{ '+' if total_profit_loss > 0 else '' }}${{ "%.2f"|format(total_profit_loss) }}
+            </h3>
+        </div>
+
+        <div class="panel summary-card">
+            <p>Closed Trades</p>
+            <h3>{{ pagination.total }}</h3>
+        </div>
+
+    </section>
+
+
+   <!-- Record a closed trade -->
+    <section class="panel trade-form-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h3>✧ Record a Closed Trade</h3>
+                <p class="form-subtitle">
+                    Add your completed trading activity.
+                </p>
+            </div>
+        </div>
+
+        <!-- Display validation errors -->
+        {% if error %}
+            <div class="alert alert-danger form-error" role="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('journal') }}">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="ticker">Stock Ticker</label>
+                    <input type="text"
+                           id="ticker"
+                           name="ticker"
+                           placeholder="e.g. AAPL"
+                           maxlength="10"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="position_type">Position Type</label>
+                    <select id="position_type"
+                            name="position_type"
+                            required>
+                        <option value="">Select position</option>
+                        <option value="Long">Long</option>
+                        <option value="Short">Short</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="entry_price">Entry Price ($)</label>
+                    <input type="number"
+                           id="entry_price"
+                           name="entry_price"
+                           min="0.01"
+                           step="0.01"
+                           placeholder="180.00"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="exit_price">Exit Price ($)</label>
+                    <input type="number"
+                           id="exit_price"
+                           name="exit_price"
+                           min="0.01"
+                           step="0.01"
+                           placeholder="195.00"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Quantity (Shares)</label>
+                    <input type="number"
+                           id="quantity"
+                           name="quantity"
+                           min="1"
+                           step="1"
+                           placeholder="10"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="fees">Trading Fees ($)</label>
+                    <input type="number"
+                           id="fees"
+                           name="fees"
+                           min="0"
+                           step="0.01"
+                           value="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="trade_date">Trade Date</label>
+                    <input type="date"
+                           id="trade_date"
+                           name="trade_date"
+                           value="{{ today }}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="strategy_id">Trading Strategy</label>
+                    <select id="strategy_id" name="strategy_id">
+                        <option value="">No strategy</option>
+
+                        {% for strategy in strategies %}
+                            <option value="{{ strategy.id }}">
+                                {{ strategy.name }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group notes-group">
+                <label for="notes">Trade Notes</label>
+                <textarea id="notes"
+                          name="notes"
+                          rows="3"
+                          placeholder="What did you learn from this trade?"></textarea>
+            </div>
+
+            <button type="submit" class="add-trade-button">
+                + Save Closed Trade
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- Trade history -->
+    <section class="panel journal-history">
+
+        <div class="panel-heading">
+            <div>
+                <h3>Recent Trades</h3>
+                <p class="form-subtitle">
+                    Your saved trading history.
+                </p>
+            </div>
+
+            <span class="demo-label">
+               {{ pagination.total }} TRADES
+            </span>
+        </div>
+
+        {% if trades %}
+
+            <div class="table-container">
+
+                <table class="trade-table">
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Stock</th>
+                            <th>Position</th>
+                            <th>Entry</th>
+                            <th>Exit</th>
+                            <th>Quantity</th>
+                            <th>Strategy</th>
+                            <th>Profit / Loss</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for trade in trades %}
+
+                            <tr>
+                                <td>{{ trade.trade_date.strftime('%b %d, %Y') }}</td>
+
+                                <td class="ticker-cell">
+                                    {{ trade.ticker }}
+                                </td>
+
+                                <td>
+                                    <span class="position-tag
+                                        {{ 'long-tag' if trade.position_type == 'Long' else 'short-tag' }}">
+                                        {{ trade.position_type }}
+                                    </span>
+                                </td>
+
+                                <td>${{ "%.2f"|format(trade.entry_price) }}</td>
+
+                                <td>${{ "%.2f"|format(trade.exit_price) }}</td>
+
+                                <td>{{ trade.quantity }}</td>
+
+                                <td>
+                                    {{ trade.strategy.name if trade.strategy else '—' }}
+                                </td>
+
+                                <td class="{{ 'profit' if trade.profit_loss >= 0 else 'loss' }}">
+                                    {{ '+' if trade.profit_loss > 0 else '' }}${{ "%.2f"|format(trade.profit_loss) }}
+                                </td>
+
+
+                                <td>
+                                    <div class="trade-actions">
+                                        <a href="{{ url_for('edit_trade', trade_id=trade.id) }}"
+                                        class="edit-button">
+                                            ✎ Edit
+                                        </a>
+
+                                        <form method="POST"
+                                            action="{{ url_for('delete_trade', trade_id=trade.id) }}"
+                                            onsubmit="return confirm('Are you sure you want to delete this trade? This action cannot be undone.');">
+
+                                            <button type="submit" class="delete-trade-button">
+                                                Delete
+                                            </button>
+
+                                        </form>
+                                    </div>
+                                </td>
+
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Trade history pagination -->
+            {% if pagination.pages > 1 %}
+
+                <nav class="journal-pagination" aria-label="Trade history pages">
+
+                    <a href="{{ url_for('journal', page=pagination.prev_num) if pagination.has_prev else '#' }}"
+                       class="pagination-button {% if not pagination.has_prev %}disabled{% endif %}"
+                       {% if not pagination.has_prev %}aria-disabled="true" tabindex="-1"{% endif %}>
+                        <span aria-hidden="true">←</span>
+                        <span>Previous</span>
+                    </a>
+
+                    <span class="pagination-info">
+                        Page {{ pagination.page }} of {{ pagination.pages }}
+                    </span>
+
+                    <a href="{{ url_for('journal', page=pagination.next_num) if pagination.has_next else '#' }}"
+                       class="pagination-button {% if not pagination.has_next %}disabled{% endif %}"
+                       {% if not pagination.has_next %}aria-disabled="true" tabindex="-1"{% endif %}>
+                        <span>Next</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                </nav>
+
+            {% endif %}
+
+
+        {% else %}
+
+            <div class="empty-state">
+                <div class="empty-icon">♡</div>
+                <h4>No trades yet</h4>
+                <p>Your first completed trade will appear here.</p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <!-- Journal footer -->
+    <footer class="dashboard-footer">
+        <p>Made with ♡ · TradeTrack</p>
+        <p>Plan your trades. Learn from your journey.</p>
+    </footer>
+
+</section>
+
+{% endblock %}

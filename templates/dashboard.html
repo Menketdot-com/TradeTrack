@@ -1,0 +1,371 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | TradeTrack{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-content">
+
+   	<!-- Welcome banner -->
+    <div class="welcome-banner">
+        <div>
+            <p class="welcome-label">YOUR TRADING SPACE</p>
+            <h2>Welcome to TradeTrack!</h2>
+            <p>Track your progress. Build your strategy. Reach your goals.</p>
+        </div>
+
+        <div class="banner-decoration">✧</div>
+    </div>
+
+
+   
+    <!-- Trading statistics -->
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon mint">↗</div>
+            <div>
+                <p>Total Profit / Loss</p>
+
+                <h3 class="{{ 'profit' if total_profit_loss >= 0 else 'loss' }}">
+                    {{ '+' if total_profit_loss > 0 else '' }}${{ "%.2f"|format(total_profit_loss) }}
+                </h3>
+
+                <span class="stat-description">Your trading results</span>
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-icon purple">✧</div>
+            <div>
+                <p>Closed Trades</p>
+                <h3>{{ trade_count }}</h3>
+                <span class="stat-description">Trades recorded</span>
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-icon pink">♡</div>
+            <div>
+                <p>Win Rate</p>
+
+                <h3>
+                    {{ win_rate|string + '%' if win_rate is not none else '--' }}
+                </h3>
+
+                <span class="stat-description">Based on your trades</span>
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-icon lavender">✿</div>
+            <div>
+                <p>Strategies</p>
+                <h3>{{ strategy_count }}</h3>
+                <span class="stat-description">Your saved strategies</span>
+            </div>
+        </div>
+
+    </section>
+
+
+	<!-- Performance chart and reflections -->
+    <section class="middle-grid">
+
+        <div class="panel performance-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="heading-icon">▥</span>
+                    <h3>Trading Performance</h3>
+                </div>
+               
+            </div>
+
+           
+            <div class="chart-placeholder">
+
+                {% if trade_count > 0 %}
+
+                    <div class="performance-chart-container">
+                        <canvas
+                            id="performanceChart"
+                            data-labels='{{ chart_labels | tojson | forceescape }}'
+                            data-values='{{ chart_values | tojson | forceescape }}'
+                        ></canvas>
+                    </div>
+
+                {% else %}
+
+                    <div class="chart-empty">
+                        <span>✧</span>
+                        <h4>Your progress starts here</h4>
+                        <p>Add your first closed trade to see your performance.</p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <div class="performance-stats-grid">
+
+                <div class="performance-stat">
+                    <span>Winning Trades</span>
+                    <h4 class="profit">{{ winning_trades }}</h4>
+                </div>
+
+                <div class="performance-stat">
+                    <span>Losing Trades</span>
+                    <h4 class="loss">{{ losing_trades }}</h4>
+                </div>
+
+                <div class="performance-stat">
+                    <span>Average P/L</span>
+                    <h4 class="{{ 'profit' if average_profit_loss >= 0 else 'loss' }}">
+                        {{ '+' if average_profit_loss > 0 else '' }}${{ "%.2f"|format(average_profit_loss) }}
+                    </h4>
+                </div>
+
+                <div class="performance-stat">
+                    <span>Best Strategy</span>
+                    <h4>{{ best_strategy_name }}</h4>
+                    <small class="{{ 'profit' if best_strategy_profit >= 0 else 'loss' }}">
+                        {{ '+' if best_strategy_profit > 0 else '' }}${{ "%.2f"|format(best_strategy_profit) }}
+                    </small>
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        
+        <div class="panel reflections-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>♡ Recent Trade Reflections</h3>
+                    <p class="form-subtitle">Learn from every trade.</p>
+                </div>
+
+                <span class="heading-icon">✧</span>
+            </div>
+
+            {% if reflection_trades %}
+
+                <div class="reflections-list">
+
+                    {% for trade in reflection_trades %}
+
+                        <div class="reflection-card">
+
+                            <div class="reflection-top">
+                                <div>
+                                    <h4>{{ trade.ticker }} · {{ trade.position_type }}</h4>
+                                    <span class="reflection-date">
+                                        {{ trade.trade_date.strftime('%b %d, %Y') }}
+                                    </span>
+                                </div>
+
+                                <span class="{{ 'profit' if trade.profit_loss >= 0 else 'loss' }}">
+                                    {{ '+' if trade.profit_loss > 0 else '' }}${{ "%.2f"|format(trade.profit_loss) }}
+                                </span>
+                            </div>
+
+                            <p class="reflection-text">{{ trade.notes }}</p>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <a href="{{ url_for('journal') }}" class="view-link">
+                    View Trade Journal →
+                </a>
+
+            {% else %}
+
+                <div class="reflection-empty">
+                    <div class="goal-icon">♡</div>
+                    <h4>Your reflections will appear here</h4>
+                    <p>Add notes when recording a trade to start building your trading journal.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+    </section>
+
+
+    
+   	<!-- Recent trades -->
+    <section class="panel recent-panel">
+
+        <div class="panel-heading">
+            <h3>Recent Trades</h3>
+
+            <a href="{{ url_for('journal') }}" class="view-link">
+                View Journal →
+            </a>
+        </div>
+
+        {% if recent_trades %}
+
+            <div class="table-container">
+
+                <table class="trade-table">
+
+                    <thead>
+                        <tr>
+                            <th>Stock</th>
+                            <th>Position</th>
+                            <th>Date</th>
+                            <th>Profit / Loss</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for trade in recent_trades %}
+
+                            <tr>
+                                <td class="ticker-cell">
+                                    {{ trade.ticker }}
+                                </td>
+
+                                <td>
+                                    <span class="position-tag
+                                        {{ 'long-tag' if trade.position_type == 'Long' else 'short-tag' }}">
+                                        {{ trade.position_type }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {{ trade.trade_date.strftime('%b %d, %Y') }}
+                                </td>
+
+                                <td class="{{ 'profit' if trade.profit_loss >= 0 else 'loss' }}">
+                                    {{ '+' if trade.profit_loss > 0 else '' }}${{ "%.2f"|format(trade.profit_loss) }}
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+                <div class="empty-icon">♡</div>
+                <h4>No trades yet</h4>
+                <p>Your recorded trades will appear here.</p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <footer class="dashboard-footer">
+        <p>Made with ♡ · TradeTrack</p>
+        <p>Plan your trades. Learn from your journey.</p>
+    </footer>
+
+</section>
+
+
+{% if trade_count > 0 %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const chartCanvas = document.getElementById("performanceChart");
+
+    const chartLabels = JSON.parse(chartCanvas.dataset.labels);
+    const chartValues = JSON.parse(chartCanvas.dataset.values);
+
+    new Chart(chartCanvas, {
+        type: "line",
+
+        data: {
+            labels: chartLabels,
+
+            datasets: [{
+                label: "Cumulative Profit / Loss",
+                data: chartValues,
+
+                borderColor: "#b78be8",
+                backgroundColor: "rgba(183, 139, 232, 0.15)",
+
+                borderWidth: 3,
+                fill: true,
+                tension: 0.35,
+
+                pointBackgroundColor: "#e58bc7",
+                pointBorderColor: "#ffffff",
+                pointBorderWidth: 2,
+                pointRadius: 5,
+                pointHoverRadius: 8
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                },
+
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return "P/L: $" +
+                                context.parsed.y.toFixed(2);
+                        }
+                    }
+                }
+            },
+
+            scales: {
+                x: {
+                    grid: {
+                        display: false
+                    },
+                    ticks: {
+                        color: "#aaa8c9"
+                    }
+                },
+
+                y: {
+                    beginAtZero: true,
+
+                    grid: {
+                        color: "rgba(180, 170, 220, 0.10)"
+                    },
+                    ticks: {
+                        color: "#aaa8c9",
+
+                        callback: function(value) {
+                            return "$" + value;
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endif %}
+
+{% endblock %}

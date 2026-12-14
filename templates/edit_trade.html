@@ -1,0 +1,128 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Trade | TradeTrack{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-content">
+
+    <div class="welcome-banner">
+        <div>
+            <p class="welcome-label">UPDATE YOUR TRADING HISTORY</p>
+            <h2>Edit Trade ♡</h2>
+            <p>Correct your information and keep your journal accurate.</p>
+        </div>
+        <div class="banner-decoration">✧</div>
+    </div>
+
+    <section class="panel trade-form-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h3>✧ Update {{ trade.ticker }} Trade</h3>
+                <p class="form-subtitle">
+                    Make changes to your saved trade.
+                </p>
+            </div>
+        </div>
+
+
+        {% if error %}
+            <div class="alert alert-danger form-error" role="alert">
+                {{ error }}
+            </div>
+        {% endif %}
+
+
+        <form method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="ticker">Stock Ticker</label>
+                    <input type="text" id="ticker" name="ticker"
+                           value="{{ trade.ticker }}" maxlength="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="position_type">Position Type</label>
+                    <select id="position_type" name="position_type" required>
+                        <option value="Long" {% if trade.position_type == 'Long' %}selected{% endif %}>Long</option>
+                        <option value="Short" {% if trade.position_type == 'Short' %}selected{% endif %}>Short</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="entry_price">Entry Price ($)</label>
+                    <input type="number" id="entry_price" name="entry_price"
+                           min="0.01" step="0.01"
+                           value="{{ trade.entry_price }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="exit_price">Exit Price ($)</label>
+                    <input type="number" id="exit_price" name="exit_price"
+                           min="0.01" step="0.01"
+                           value="{{ trade.exit_price }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Quantity (Shares)</label>
+                    <input type="number" id="quantity" name="quantity"
+                           min="1" step="1"
+                           value="{{ trade.quantity }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="fees">Trading Fees ($)</label>
+                    <input type="number" id="fees" name="fees"
+                           min="0" step="0.01"
+                           value="{{ trade.fees }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="trade_date">Trade Date</label>
+                    <input type="date" id="trade_date" name="trade_date"
+                           value="{{ trade.trade_date.isoformat() }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="strategy_id">Trading Strategy</label>
+                    <select id="strategy_id" name="strategy_id">
+                        <option value="">No strategy</option>
+
+                        {% for strategy in strategies %}
+                            <option value="{{ strategy.id }}"
+                                {% if trade.strategy_id == strategy.id %}selected{% endif %}>
+                                {{ strategy.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group notes-group">
+                <label for="notes">Trade Notes</label>
+                <textarea id="notes" name="notes" rows="3"
+                          placeholder="What did you learn from this trade?">{{ trade.notes or '' }}</textarea>
+            </div>
+
+            <div class="edit-form-actions">
+                <button type="submit" class="add-trade-button">
+                    Save Changes
+                </button>
+
+                <a href="{{ url_for('journal') }}" class="cancel-edit-button">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </section>
+
+</section>
+
+{% endblock %}
